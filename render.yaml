@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: yuki-snap-party
+    runtime: node
+    plan: free
+    buildCommand: node --check server.mjs
+    startCommand: node server.mjs
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: API_KEY_72AGI
+        sync: false
+      - key: PARTY_CODE
+        sync: false
