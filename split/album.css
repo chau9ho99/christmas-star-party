@@ -2,12 +2,12 @@
 #switcher button{flex:1;border:0;background:none;color:#386154}
 #switcher button[aria-pressed=true]{background:#124c40;color:#fff8e8;box-shadow:0 2px 4px #1233}
 #memories{width:min(94%,900px);margin:auto;padding-bottom:40px}
-#memories .cover{position:relative;background:#103e34;overflow:hidden;box-shadow:0 8px 24px #49300f20;border-radius:20px;color:#ffebbf}
-#scene{width:100%;aspect-ratio:3/2;display:block}
+#welcome{width:min(94%,900px);margin:0 auto 14px;position:relative;background:#103e34;overflow:hidden;box-shadow:0 8px 24px #49300f20;border-radius:20px;color:#ffebbf}
+#scene{width:100%;aspect-ratio:16/9;display:block;cursor:zoom-in}
 #pauseArt{position:absolute;right:10px;top:10px;color:white;background:#123b32ca;border-color:#ffffff88;border-radius:50%;width:40px;height:40px;padding:0;line-height:1}
-#memories .ribbon{padding:16px 8px;text-align:center;border-top:2px solid #edba67}
-#memories .ribbon b{display:block;font:italic bold clamp(25px,5vw,47px) Georgia;color:#fff6e0}
-#memories .ribbon small{letter-spacing:2px;font-size:10px;color:#efcf95}
+#welcome .ribbon{padding:10px 8px;text-align:center;border-top:2px solid #edba67}
+#welcome .ribbon b{display:block;font:italic bold clamp(24px,4vw,36px) Georgia;color:#fff6e0}
+#welcome .ribbon small{letter-spacing:2px;font-size:10px;color:#efcf95}
 #memories .actions button{font-size:14px;flex:1}
 #photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #photos h2{grid-column:1/-1;margin:14px 0 0;font-size:17px}
@@ -20,3 +20,5 @@
 #viewer .row{margin:6px 0}
 #viewer small{color:#fff}
 #albumNote{text-align:center;color:#69635d}
+
+#welcome .ribbon small{font-size:9px}#pauseArt{width:32px;height:32px;font-size:12px}@media(min-width:740px){#welcome .ribbon{display:flex;justify-content:space-between;align-items:center;padding:10px 22px}}

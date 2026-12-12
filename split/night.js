@@ -1,44 +1,64 @@
 function winter(canvas,art){
- const c=canvas.getContext('2d',{alpha:false}),F=Math.PI*2
- let seed=721
- function random(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
- const snow=Array.from({length:190},()=>[random()*780,random(),.7+random()*2.6,1+Math.floor(random()*3),random()*F])
- const lamps=[[417,22],[455,39],[492,35],[531,12],[600,35],[653,36],[712,27],[748,10],[816,14],[871,33],[927,47],[974,30],[1015,28],[1153,12],[1394,37],[1468,29],[123,128],[164,151],[212,174],[228,216],[68,275],[163,287],[190,326],[82,293],[56,316],[37,348],[183,991],[380,997],[1504,338]]
- const glints=[[166,58,42],[410,843,13],[850,781,12],[329,478,18],[716,453,22],[1223,123,11],[1489,326,22],[238,862,18],[632,795,16],[1411,964,26],[846,65,16],[1369,100,14]]
- function glow(x,y,r,k){
- c.save();c.globalCompositeOperation='lighter'
- c.globalAlpha=k
- const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'#fff5b6');g.addColorStop(.2,'#ff9d32a0');g.addColorStop(1,'#ed701000')
- c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r);c.restore()
- }
- function star(x,y,r,a){glow(x,y,r*1.5,a*.65);c.save();c.translate(x,y);c.rotate(.22*a);c.globalAlpha=a;c.fillStyle='#ffffec';c.beginPath();c.moveTo(0,-r);for(let i=0;i<4;i++){c.quadraticCurveTo(0,0,r*.77,0);c.rotate(Math.PI/2)}c.fill();c.restore()}
- function sleigh(t){
- const x=300+880*t,y=114-61*Math.sin(t*3.14)+9*Math.sin(t*F*2)
- for(let j=0;j<50;j++){
- let p=t-j/440
- let sx=300+880*p,sy=114-61*Math.sin(p*3.14)+9*Math.sin(p*F*2)+Math.sin(j*71)*j*.22
- star(sx,sy,1.2+(j%5)*.5,(1-j/50)*.95)}
- c.save();c.translate(x,y);c.rotate(-.18*Math.cos(t*3.14));c.lineJoin='round';c.lineCap='round'
- c.lineWidth=2;c.strokeStyle='#ffe4a3';c.fillStyle='#f14a2f'
- const path=(d,f=false)=>{let p=new Path2D(d);if(f)c.fill(p);c.stroke(p)}
- path('M-21 -11 Q-16 0 -4 -3 L13 -5 L18 -11 Q24 -13 21 -7 L12 4 H-12 Q-20 3 -21 -11Z',true)
- path('M-18 9H15 Q25 9 26 3 M-9 4V9 M10 4V9 M20 -6Q34 3 49 -10')
- c.fillStyle='#fff2ca';path('M-5 -4L-4 -16L1 -24L6 -15L6 -5Z',true)
- c.translate(51,-9+3*Math.sin(12*F*t));c.lineWidth=3
- path('M-11 0L5 0L11 -11L16 -12M10 -10L7 -18M8 -15L4 -16M-10 0L-15 -3')
- for(let i of [-1,1]){let k=Math.sin(t*F*12)*i;path('M-7 0l'+(-6+k*5)+' 7M4 0l'+(6+k*5)+' 6')}
- glow(18,-12,8,.8);c.restore()
+ const c=canvas.getContext('2d',{alpha:false}), F=Math.PI*2
+ let seed=7942
+ function rand(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+ const flakes=Array.from({length:135},()=>[rand()*420,rand(),.8+rand()*2.9,1+Math.floor(rand()*3),rand()*F])
+ const dust=Array.from({length:90},(_,i)=>[i%3===0?rand()*375:i%3===1?1365+rand()*320:rand()*1672,rand(),rand()*6,rand()*F,i%3===2?1:0])
+ const bulbs=[[277,11],[342,42],[377,35],[428,48],[486,38],[549,37],[586,30],[615,22],[678,20],[689,9],[732,8],[766,20],[823,28],[880,54],[900,30],[960,44],[1055,54],[1084,40],[1138,45],[1187,35],[1242,38],[1296,10]]
+ const tree=[[1420,152],[1438,176],[1462,198],[1387,193],[1373,238],[1404,255],[1469,234],[1490,264],[1482,296],[1395,302],[1381,352],[1457,372],[1534,366],[1436,377],[1460,418],[1524,423],[1570,412],[1463,451],[1538,486],[1465,527],[1545,534]]
+ const stars=[[1425,104,55],[1424,209,16],[1487,261,14],[1521,425,22],[1463,487,13],[1539,366,12],[367,126,11],[411,158,12],[1145,154,11],[1191,134,14],[808,448,17],[530,477,19],[742,743,15],[939,681,19],[419,856,11],[374,893,10],[900,28,12],[615,23,18],[350,39,14],[1187,37,17],[1297,10,12]]
+ const glowCanvas=document.createElement('canvas');glowCanvas.width=glowCanvas.height=160
+ const g=glowCanvas.getContext('2d'),grad=g.createRadialGradient(80,80,0,80,80,80)
+ grad.addColorStop(0,'#fffbd7');grad.addColorStop(.1,'#ffdf85cf');grad.addColorStop(.31,'#ffa24172');grad.addColorStop(1,'#ff911300')
+ g.fillStyle=grad;g.fillRect(0,0,160,160)
+ function glow(x,y,r,a){c.globalAlpha=a;c.drawImage(glowCanvas,x-r,y-r,2*r,2*r)}
+ function star(x,y,r,a,angle=0){
+  if(a<.005)return
+  glow(x,y,r*2,a*.67)
+  c.save();c.translate(x,y);c.rotate(angle);c.scale(1,.98);c.fillStyle='#fff3b7';c.globalAlpha=a
+  c.beginPath();c.moveTo(0,-r)
+  for(let j=0;j<4;j++){c.quadraticCurveTo(r*.04,-r*.035,r,0);c.rotate(Math.PI/2)}
+  c.fill();c.restore()
  }
  return t=>{
- c.setTransform(canvas.width/1536,0,0,canvas.height/1024,0,0)
- c.drawImage(art,0,0,1536,1024)
- c.save();c.clip(new Path2D('M391 0H591V285L391 257ZM615 0H875V193L795 198L750 140H684L647 205H615ZM902 0H1083V174H902Z'))
- c.fillStyle='white'
- for(const [x,y,r,s,q] of snow){c.globalAlpha=.52+.4*Math.sin(q+t*F)**2;c.beginPath();c.arc(352+x+24*Math.sin(q+t*F),((y+t*s)%1)*340-12,r,0,F);c.fill()}
- c.globalAlpha=1;sleigh(t);c.restore()
- lamps.forEach(([x,y],i)=>glow(x,y,35+i%5*5,.09+.72*(.5+.5*Math.cos(i*.65-t*F*4))**3))
- glints.forEach(([x,y,r],i)=>{const a=(.5+.5*Math.cos(i*2.4-t*F*(2+i%3)))**6;star(x,y,r*(.5+a),a)})
- glow(1507,334,105,.22+.11*Math.sin(t*F*9)+.07*Math.cos(t*F*17))
- for(let i=0;i<34;i++){const p=(i*.618+t)%1;let x=(i*79)%1580+15*Math.sin(t*F+i),y=1020-p*200;glow(x,y,5+i%8,.56*Math.sin(p*Math.PI)**2)}
+  const p=t*F
+  c.setTransform(canvas.width/1672,0,0,canvas.height/941,0,0)
+  c.drawImage(art,0,0,1672,941)
+  c.save();c.clip(new Path2D('M586 112H950V233L914 266L868 251L829 216L769 234L761 279L730 303L697 315H590Z'))
+  c.fillStyle='#e2f6ff'
+  for(const [x,y,r,s,q] of flakes){
+   c.globalAlpha=.45+.52*Math.sin(p+q)**2
+   c.beginPath();c.arc(559+x+11*Math.sin(p+q)+6*Math.sin(3*p+q),((y+t*s)%1)*235+100,r,0,F);c.fill()
+  }
+  c.globalCompositeOperation='lighter'
+  for(let i=0;i<2;i++){
+   const q=((t+i*.5)%1)*4
+   if(q>1)continue
+   const x=935-327*q,y=110+76*q
+   const trail=c.createLinearGradient(x,y,x+80,y-19)
+   trail.addColorStop(0,'#fff');trail.addColorStop(1,'#81cdff00');c.strokeStyle=trail;c.lineWidth=2.3;c.globalAlpha=Math.sin(q*Math.PI)
+   c.beginPath();c.moveTo(x,y);c.lineTo(x+80,y-19);c.stroke()
+   star(x,y,9,Math.sin(q*Math.PI))
+  }
+  c.restore()
+  c.save();c.globalCompositeOperation='lighter'
+  for(const [j,chain] of [bulbs,tree].entries()){
+   chain.forEach(([x,y],i)=>{
+    const pulse=(.5+.5*Math.cos(i*.54-p*(j?3:2)))**4
+    glow(x,y,29+pulse*37,.14+pulse*.82)
+    glow(x,y,10,.36+.6*pulse)
+   })
+  }
+  for(const [i,[x,y,r]] of stars.entries()){
+   let a=(.5+.5*Math.cos(p*(2+i%3)-i*3.817))**7
+   star(x,y,(.65+.65*a)*r,a,p*.5+i)
+  }
+  glow(1425,104,103,.37+.25*Math.cos(p*2))
+  for(const [x,h,r,q,bottom] of dust){
+   const u=(h+t)%1,a=Math.sin(u*Math.PI)**2*(.54+.31*Math.sin(p*3+q))
+   const y=bottom?973-u*180:984-u*914,xx=x+26*Math.sin(p+q)+12*Math.sin(2*p+q)
+   glow(xx,y,4+r*2,a);glow(xx,y,2+r*.45,a)
+  }
+  c.restore()
  }
 }

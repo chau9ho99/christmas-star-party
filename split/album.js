@@ -4,7 +4,7 @@ async function openAlbum(secret){
  const assets=new Map()
  async function readFile(name){
   if(!assets.has(name))assets.set(name,(async()=>{
-   const r=await fetch('album/'+name+'.bin')
+   const r=await fetch('album/'+name+'.bin?v=party16')
    if(!r.ok)throw Error()
    const file=new Uint8Array(await r.arrayBuffer())
    const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:file.slice(0,12)},albumKey,file.slice(12))
@@ -16,9 +16,9 @@ async function openAlbum(secret){
  }
  const groups=[]
  const all=['cover',...groups.flatMap(g=>g.files)]
- let index=0,paint,loading=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,frame,ms=0,t0
+ let visible=true,index=0,paint,loading=false,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,frame,ms=0,t0
  function animate(t){
-  if(paused||panel.hidden||document.hidden||!paint)return
+  if(paused||!visible||document.hidden||!paint)return
   if(!t0)t0=t
   if(t-t0>=1000/26){ms+=t-t0;t0=t;paint(ms%10000/10000)}
   frame=requestAnimationFrame(animate)
@@ -38,7 +38,7 @@ async function openAlbum(secret){
    const art=new Image;art.src=(await readFile('cover')).url;await art.decode()
    paint=winter(stage,art);paint(0);play()
    note.textContent=groups.length?'共 '+(all.length-1)+' 張相片　·　撳相放大':''
-   readFile('film').catch(()=>{})
+
    for(const group of groups){
     const title=document.createElement('h2');title.textContent=group.label;el('photos').append(title)
     for(const name of group.files){
@@ -54,12 +54,14 @@ async function openAlbum(secret){
   panel.hidden=!yes;document.querySelector('main').hidden=yes
   el('bills').setAttribute('aria-pressed',!yes);el('pics').setAttribute('aria-pressed',yes)
   el('share').textContent=yes?'↗ 分享相簿':'↗ 分享夾錢簿'
-  if(yes){init();if(!panel.dataset.started){
+  init();if(yes){readFile('film').catch(()=>{});if(!panel.dataset.started){
   panel.dataset.started='1'
   enablePictures(secret,assets,all,view).catch(()=>el('pictureStatus').textContent='連線失敗，請重新載入。')
  }}
   play()
  }
+ el('welcome').hidden=false
+ if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;play()}).observe(stage)
  el('switcher').hidden=false;el('bills').onclick=()=>show(false);el('pics').onclick=()=>show(true)
  show(new URLSearchParams(location.search).get('album')==='1')
  async function save(name,btn){
