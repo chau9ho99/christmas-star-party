@@ -1,4 +1,4 @@
-# Yuki Snap 聖誕貼紙相館
+# Swire Snap Shop 聖誕貼紙相館
 
 [一鍵部署到 Render](https://render.com/deploy?repo=https://github.com/chau9ho99/christmas-star-party)
 
