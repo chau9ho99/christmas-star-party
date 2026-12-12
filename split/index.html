@@ -23,7 +23,7 @@
 <section class=box><div class=row><h2>共用明細 <small id=count></small></h2><button class=light id=export>下載 CSV</button></div><div id=list></div></section></div>
 <footer><small>持有連結即可查看及修改。加密經 HiveMQ 及 EMQX 公共同步，唔保證長期保存，結算後請下載 CSV。請勿轉發到群組以外。<br>過數紀錄只用作記帳，唔會轉移款項。</small></footer>
 </main>
-<dialog id=editor><form id=form><div class=row><h2 id=heading></h2><button type=button class=light onclick="document.querySelector('dialog').close()">✕ 關閉</button></div>
+<dialog id=editor><form id=form><div class=row><h2 id=heading></h2><button type=button class=light onclick="this.closest('dialog').close()">✕ 關閉</button></div>
 <label for=payer id=who></label><select id=payer></select>
 <div id=purchase><label for=title>買咗啲乜？</label><input id=title maxlength=80 placeholder="例如：薄餅、飲品、會所租金"></div>
 <div id=transfer><label for=to>收款組別</label><select id=to></select></div>
