@@ -8,6 +8,7 @@
 <section id=memories hidden>
 <div class=cover><canvas id=scene width=1296 height=864 aria-label="聖誕大合照 AI 繪本動畫"></canvas><button id=pauseArt aria-label="暫停動畫">Ⅱ</button><div class=ribbon><small>SWIRE HALL　✦　HKU</small><b>Christmas Together</b><small>GRAND MONTARA　 /　 DEC 2026</small></div></div>
 <div class=actions><button id=bigArt>放大封面</button><button id=saveFilm class=cta>儲存動畫 ↓</button></div>
+<div class="box"><div class=row><h2>大家嘅相片</h2><small id=photoCount>連線中…</small></div><button style="width:100%;margin:12px 0;background:#124c40;color:white" id=addPics disabled>＋ 由手機加入相片</button><input type=file accept="image/*" multiple hidden id=choosePics><div id=pictureStatus role=status></div><small>可一次揀多張。加密後經 HiveMQ 及 EMQX 同步，長邊最多 1600px。同步服務唔保證永久保存，請保留原相。</small></div>
 <div id=photos></div>
 <p id=albumNote role=status></p><footer><small>封面為 AI 繪本插畫。相簿只供收到完整連結嘅朋友欣賞，請勿轉發到群組以外。</small></footer>
 </section>
@@ -30,4 +31,4 @@
 <div id=split><label>邊幾組一齊分？</label><div id=checks></div><div id=portion class=sub></div></div>
 <p id=err role=alert></p><div class=actions><button id=del type=button hidden>刪除此筆</button><button class=cta id=save>儲存到共用帳目</button></div></form></dialog>
 <div hidden id=toast role=status></div>
-<script src="mqtt.min.js"></script><script src="night.js"></script><script src="album.js"></script><script src="share.js?v=album"></script></html>
+<script src="mqtt.min.js"></script><script src="night.js"></script><script src="uploads.js"></script><script src="album.js?v=2"></script><script src="share.js?v=album"></script></html>

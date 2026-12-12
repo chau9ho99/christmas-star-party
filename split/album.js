@@ -54,7 +54,10 @@ async function openAlbum(secret){
   panel.hidden=!yes;document.querySelector('main').hidden=yes
   el('bills').setAttribute('aria-pressed',!yes);el('pics').setAttribute('aria-pressed',yes)
   el('share').textContent=yes?'↗ 分享相簿':'↗ 分享夾錢簿'
-  if(yes)init()
+  if(yes){init();if(!panel.dataset.started){
+  panel.dataset.started='1'
+  enablePictures(secret,assets,all,view).catch(()=>el('pictureStatus').textContent='連線失敗，請重新載入。')
+ }}
   play()
  }
  el('switcher').hidden=false;el('bills').onclick=()=>show(false);el('pics').onclick=()=>show(true)
