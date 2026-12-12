@@ -9,7 +9,7 @@ h1{font-size:clamp(34px,4vw,52px);color:var(--red);letter-spacing:-2px;margin:0;
 <dialog id=setup><h2>主持人設定</h2><p>喺 Render 登入並連接 GitHub，建立 Blueprint。只需設定一次以下兩個環境變數。</p><p><b>API_KEY_72AGI</b><br>填入你嘅 72agi API Key。</p><p><b>PARTY_CODE</b><br>自己設定最少 8 位隨機英數字。唔好用 API Key 做派對碼。</p><p>部署完成後，開 Render 提供嘅網址，撳「派對碼」套用，再撳「派對碼」複製賓客連結。攞到連結嘅人都可以用你嘅額度。</p><a href="https://render.com/deploy?repo=https://github.com/chau9ho99/christmas-star-party" rel="noreferrer" target="_blank">去 Render 設定金鑰 ↗</a>　<button onclick="this.closest('dialog').close()">關閉</button></dialog><header><div class=brand>✿ Yuki <span>Snap!</span></div><button id=settings>派對碼</button></header>
 <main><div class=stage><div class=photo><img id=preview alt="聖誕相紙預覽"><small id=tag>サンプル ・ SAMPLE</small></div><div class=badge>Winter<br>Edition</div>
 <svg class=holly viewBox="0 0 120 100"><g stroke="white" stroke-width="6" stroke-linejoin="round"><path fill="#11745c" d="M59 68Q9 69 5 18Q21 24 27 14Q34 27 45 22Q41 38 56 37ZM60 68Q54 19 110 12Q104 25 115 32Q102 35 107 47Q94 43 93 59Z"/><circle cx="46" cy="65" r="16" fill="#d93048"/><circle cx="75" cy="64" r="15" fill="#e83f50"/><circle cx="61" cy="80" r="16" fill="#c11936"/></g><path d="M41 59h4m24 0h4M55 75h4" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></div>
-<section><div class=intro><div class=kicker>✦ クリスマス プリクラ ✦</div><h1>聖誕貼紙相館</h1><p>影低你哋嘅聖誕，印一份帶返屋企 ♡</p></div>
+<section><p id=warning role=status hidden></p><div class=intro><div class=kicker>✦ クリスマス プリクラ ✦</div><h1>聖誕貼紙相館</h1><p>影低你哋嘅聖誕，印一份帶返屋企 ♡</p></div>
 <div class=row><button class=primary id=take><svg class=icon viewBox="0 0 24 24"><path d="M2 7H6L8 4H16L18 7H22V20H2Z"/><circle cx="12" cy="13" r="4"/></svg>即刻影相</button><button id=upload><svg class=icon viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m3 19 6-5 3 3 5-6 5 6"/></svg>相簿揀相</button></div>
 <input hidden id=camera type=file accept="image/*" capture=user><input hidden id=file type=file accept="image/*">
 <h3><em>01</em>揀個聖誕造型</h3><div id=themes></div>
@@ -73,10 +73,28 @@ let code=new URLSearchParams(location.hash.slice(1)).get('party')
 if(code&&/^[A-Za-z0-9_-]{8,100}$/.test(code)){key=code;history.replaceState(null,'',location.pathname)}
 code=null
 const demo=location.hostname.endsWith('.github.io')
+if(!demo) fetch('/healthz',{cache:'no-store'}).then(r=>r.json()).then(({issues})=>{
+ if(issues?.length){
+ $('warning').hidden=false
+ $('warning').textContent='AI 暫停。請主持人喺 Render → Environment 更新設定，再重新部署。'+issues.join('。')+'。原相打印仍可用。'
+ $('settings').hidden=true
+ $('generate').hidden=true
+ }
+}).catch(()=>{})
 if(demo){$('settings').textContent='主持人設定';$('generate').textContent='加框預覽 · 儲存及打印';$('generate').parentNode.lastElementChild.textContent='免費相紙版 · AI 造型需使用主持人提供嘅伺服器網址。';$('themes').previousElementSibling.textContent='聖誕 AI 造型一覽（需伺服器版）';$('extra').disabled=true}
 on('invite',async()=>{try{await navigator.clipboard.writeText(location.origin+'/#party='+key);$('keyInfo').textContent='已複製，請只分享俾賓客'}catch{$('keyInfo').textContent='請用派對碼加入'}});function config(v){$('invite').hidden=!key;pending=v;$('keyInfo').textContent=key?'已設定派對碼':'尚未輸入派對碼';$('config').showModal()}
 on('settings',()=>demo?$('setup').showModal():config(false));on('forget',()=>{key='';$('config').close()});$('config').onclose=()=>$('secret').value=''
-on('apply',()=>{key=$('secret').value.trim()||key;if(!/^[A-Za-z0-9_-]{8,100}$/.test(key)){key='';$('keyInfo').textContent='請輸入最少 8 位英數派對碼';return}$('config').close();if(pending)review()})
+on('apply',async()=>{
+const entry=$('secret').value.trim()||key
+if(!/^[A-Za-z0-9_-]{8,100}$/.test(entry)){$('keyInfo').textContent='請輸入 8 至 100 位英數派對碼';return}
+$('apply').disabled=true
+try{
+const r=await fetch('/api/access',{headers:{'X-Party':entry},cache:'no-store'})
+if(!$('config').open)return
+if(!r.ok){$('keyInfo').textContent=r.status===401?'派對碼唔啱，請再試。':'AI 設定未完成，請檢查 Render。';return}
+key=entry;$('config').close();if(pending)review();else msg('派對碼已驗證。再撳「派對碼」可以複製賓客連結。')
+}catch{$('keyInfo').textContent='暫時連唔到伺服器。'}finally{$('apply').disabled=false}
+})
 function review(){if(job)return poll();if(!original)return msg('請先影相或喺相簿揀相。');if(demo){$('edit').open=true;return $('result').scrollIntoView()}if(!key)return config(true)
 $('ref').src=source;$('prompt').textContent='把參考相改成聖誕人像相片。保留所有人物的五官、年齡、膚色、表情和人數，穿著適齡，所有人完整入鏡。不要文字、邊框或水印。'+styles[selected][2]+($('extra').value.trim()?'\n補充：'+$('extra').value.trim():'')
 $('consent').checked=false;$('send').disabled=true;$('check').showModal()}

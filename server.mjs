@@ -2,15 +2,21 @@ import http from 'node:http'
 import {readFileSync} from 'node:fs'
 import {timingSafeEqual} from 'node:crypto'
 const key=process.env.API_KEY_72AGI?.trim(),code=process.env.PARTY_CODE?.trim()
-if(!key||!code||!/^[A-Za-z0-9_-]{8,100}$/.test(code))throw Error('Set API_KEY_72AGI and PARTY_CODE (at least 8 characters)')
-const files={'/':readFileSync('photo/index.html'),'/sample.jpg':readFileSync('photo/sample.jpg')}
+const issues=[]
+if(!key)issues.push('API_KEY_72AGI 未填寫')
+if(!/^[A-Za-z0-9_-]{8,100}$/.test(code||''))issues.push('PARTY_CODE 需用 8 至 100 個英文字母、數字、底線或連字號')
+if(issues.length)console.warn('AI disabled:',issues.join('; '))
+const files={'/':readFileSync(new URL('./photo/index.html',import.meta.url)),'/sample.jpg':readFileSync(new URL('./photo/sample.jpg',import.meta.url))}
 const jobs=new Map(),recent=[]
 function valid(value){let a=Buffer.from(value||''),b=Buffer.from(code);return a.length===b.length&&timingSafeEqual(a,b)}
 http.createServer(async(q,r)=>{
 function reply(status,data,type='application/json'){r.writeHead(status,{'Content-Type':type,'Cache-Control':'no-store','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; img-src 'self' data: blob:; connect-src 'self' data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'"});r.end(data)}
 let path=q.url.split('?')[0]
 try{
-if(q.method==='GET'&&Object.hasOwn(files,path))return reply(200,files[path],path==='/'?'text/html; charset=utf-8':'image/jpeg')
+const read=q.method==='GET'||q.method==='HEAD'
+if(read&&path==='/healthz')return reply(200,JSON.stringify({status:'ok',issues}))
+if(read&&Object.hasOwn(files,path))return reply(200,files[path],path==='/'?'text/html; charset=utf-8':'image/jpeg')
+if(issues.length)return reply(503,'{}')
 if(!valid(q.headers['x-party']))return reply(401,'{}')
 if(path==='/api/access')return reply(200,'{}')
 let now=Date.now()
@@ -54,4 +60,4 @@ return reply(200,Buffer.from(await res.arrayBuffer()),type)
 }
 reply(404,'{}')
 }catch{reply(502,'{}')}
-}).listen(process.env.PORT||3000,'0.0.0.0')
+}).listen(Number(process.env.PORT||3000),'0.0.0.0',()=>console.log('Yuki Snap ready on port',process.env.PORT||3000))
