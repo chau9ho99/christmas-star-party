@@ -102,20 +102,32 @@ $('consent').checked=false;$('send').disabled=true;$('check').showModal()}
 on('generate',review);$('consent').onchange=()=>$('send').disabled=!$('consent').checked
 const api=location.origin,sleep=ms=>new Promise(r=>setTimeout(r,ms))
 function working(v){busy=v;lock(v);$('busy').hidden=!v;msg('')}
-async function req(path,opt={}){let ctrl=new AbortController,t=setTimeout(()=>ctrl.abort(),45000);try{let r=await fetch(api+path,{...opt,headers:{'X-Party':key},signal:ctrl.signal,credentials:'omit',cache:'no-store'});if(!r.ok)throw Error(({401:'派對碼無效，請檢查 派對設定。',402:'AI 暫時未能出相，請聯絡主持人。',403:'請主持人檢查後台金鑰。',429:'請求太密，請稍後再試。'})[r.status]||'72agi 回應 '+r.status);return r}finally{clearTimeout(t)}}
+async function req(path,opt={}){let ctrl=new AbortController,t=setTimeout(()=>ctrl.abort(),45000);try{let r=await fetch(api+path,{...opt,headers:{'X-Party':key},signal:ctrl.signal,credentials:'omit',cache:'no-store'});if(!r.ok){
+let stage=path==='/api/generate'?'提交相片':path.startsWith('/outputs/')?'下載成品':'查詢進度'
+let error=new Error(stage+'（'+r.status+'）'+(({410:'任務已過期或屬於舊版，請聯絡主持人查閱生成紀錄。',404:job?'暫時搵唔到結果，請繼續查詢，唔使重新生成。':'未能確認任務，請先查閱生成紀錄。',401:'派對碼無效，請檢查 派對設定。',402:'AI 暫時未能出相，請聯絡主持人。',403:'請主持人檢查後台金鑰。',429:'請求太密，請稍後再試。'})[r.status]||'暫時未能完成，請稍後再試。'));error.status=r.status;throw error}return r}finally{clearTimeout(t)}}
 on('send',async()=>{if(busy||!$('consent').checked)return;$('check').close();working(true);job='';$('busy').textContent='正在送出相片…'
 try{let form=new FormData;for(let [k,v] of Object.entries({model:'nano-banana-3',size:'3:4',resolution:'2K',prompt:$('prompt').textContent}))form.append(k,v)
 form.append('refs',await (await fetch(source)).blob(),'photo.jpg')
 let d=await (await req('/api/generate',{method:'POST',body:form})).json()
 if(!d.id)throw Error('未收到任務編號。');job=d.id;await poll()}catch(e){working(false);msg(e.name==='Error'?e.message:'連線中斷，請先查看 72agi 任務紀錄，避免重複提交。')}})
+async function readJob(path){
+for(let n=0;;n++){
+ try{return await req(path)}
+ catch(e){
+ if(n>=3||![404,409,502,503,504].includes(e.status))throw e
+ $('busy').textContent='暫時未有結果，繼續查詢中…'
+ await sleep(3000*(n+1))
+ }
+}
+}
 async function poll(){working(true);let box=$('busy');box.textContent='沖曬中，請保留此頁…'
-try{for(let i=1;i<=90;i++){await sleep(4000);let d=await (await req('/api/task/'+encodeURIComponent(job))).json()
+try{for(let i=1;i<=90;i++){await sleep(4000);let d=await (await readJob('/api/task/'+encodeURIComponent(job))).json()
 if(d.status==='failed'){job='';throw Error('生成失敗，請檢查相片同提示詞。')}
 if(d.status!=='succeeded'){box.textContent='AI 沖曬中 · '+i*4+' 秒　請保留此頁';continue}
 let url=new URL(d.url,api);if(url.origin!==api||!url.pathname.startsWith('/outputs/'))throw Error('未收到有效相片。')
 box.textContent='正在下載相片…'
-let blob=await (await req(url.pathname+url.search)).blob(),u=URL.createObjectURL(blob)
+let blob=await (await readJob(url.pathname+url.search)).blob(),u=URL.createObjectURL(blob)
 try{ai=display=await load(u)}finally{URL.revokeObjectURL(u)}
 job='';draw();working(false);msg('沖曬完成！記得儲存。');$('preview').scrollIntoView({block:'center'});return}
-throw Error('仍在處理。')}catch(e){working(false);msg(e.name==='Error'?e.message:'未能讀取結果。');if(job){box.hidden=false;box.textContent='';let b=document.createElement('button');b.textContent='繼續查詢';b.onclick=poll;box.append(b)}}}
+throw Error('仍在處理。')}catch(e){working(false);msg(e.name==='Error'?e.message:'未能讀取結果。');if(e.status===410){job='';return}if(job){box.hidden=false;box.textContent='';let b=document.createElement('button');b.textContent='繼續查詢';b.onclick=poll;box.append(b)}}}
 </script></html>
