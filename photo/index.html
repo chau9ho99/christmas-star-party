@@ -19,10 +19,10 @@ h1{font-size:clamp(34px,4vw,52px);color:var(--red);letter-spacing:-2px;margin:0;
 <button id=generate class="wide green">✦　AI 生成聖誕相</button>
 <div id=notice role=status></div><div id=busy hidden></div>
 <div id=result hidden><div class=row><button id=save>↓ 儲存相紙</button><button id=print class=primary>打印 4R</button></div><p><small>相紙 1200 × 1800 px・打印揀 4 × 6 吋直向，關閉頁首頁尾。iPhone 可儲存後用相簿打印。</small></p><div class=row><button hidden id=toggle>睇原相</button><button id=clear>清相換下一位</button></div></div>
-<small>原相加框同打印免費。AI 每次成功約 ¥0.25 人民幣，需派對碼。</small></section></main>
+<small>影完記得儲存，帶走一份 Swire 嘅聖誕回憶 ♡</small></section></main>
 <footer>❄　SWIRE HALL · THE UNIVERSITY OF HONG KONG　❄</footer>
 <dialog id=config><h2>派對設定</h2><p>向主持人索取派對碼，唔需要輸入 API Key。派對碼只喺今次分頁使用。</p><input type=password id=secret autocomplete=off placeholder="輸入派對碼" aria-label="派對碼"><p id=keyInfo></p><button class=wide id=invite hidden>複製賓客連結（含派對碼）</button><div class=row><button id=forget>清除</button><button onclick="this.closest('dialog').close()">取消</button><button class=green id=apply>套用</button></div></dialog>
-<dialog id=check><h2>確認生成</h2><div class=row><div><img id=ref alt="參考圖"><br>參考圖 1</div><div>Nano Banana 3<br>3:4 · 2K · 1 張<br>約人民幣 ¥0.25</div></div><div id=prompt></div><p>相片同提示詞會送到 72agi。據服務商文件，任務結束即刪參考圖，成品同提示詞保留約 10 小時。</p><label><input type=checkbox id=consent style="width:auto"> 已取得相中各人同意，包括小朋友嘅監護人。</label><p class=row><button onclick="this.closest('dialog').close()">取消</button><button class=primary id=send disabled>確認並生成</button></p></dialog>
+<dialog id=check><h2>確認生成</h2><div class=row><div><img id=ref alt="參考圖"><br>參考圖 1</div><div>Nano Banana 3<br>3:4 · 2K · 1 張<span id=estimate hidden><br>預計每張 ¥0.25</span></div></div><div id=prompt></div><p>相片同提示詞會送到 72agi。據服務商文件，任務結束即刪參考圖，成品同提示詞保留約 10 小時。</p><label><input type=checkbox id=consent style="width:auto"> 已取得相中各人同意，包括小朋友嘅監護人。</label><p class=row><button onclick="this.closest('dialog').close()">取消</button><button class=primary id=send disabled>確認並生成</button></p></dialog>
 <img id=printout alt="打印相紙">
 <script>
 const $=id=>document.getElementById(id),on=(id,f)=>$(id).onclick=f,msg=s=>$('notice').textContent=s
@@ -68,6 +68,7 @@ on('toggle',()=>{display=display===ai?original:ai;draw();$('preview').scrollInto
 on('clear',()=>{if(!confirm('清除相片？未儲存嘅相會消失。'))return;original=ai=display=source=null;job='';$('ref').removeAttribute('src');$('extra').value=$('prompt').textContent='';$('caption').value='Merry Christmas!';$('layout').selectedIndex=$('frame').selectedIndex=0;$('busy').replaceChildren();$('busy').hidden=true;$('themes').firstChild.click();draw();scrollTo(0,0)})
 on('print',()=>window.print())
 on('save',async()=>{let f=new File([await (await fetch($('printout').src)).blob()],'Swire-Snap-Shop-'+Date.now()+'.jpg',{type:'image/jpeg'});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}let a=document.createElement('a');a.href=$('printout').src;a.download=f.name;a.click()})
+$('estimate').hidden=new URLSearchParams(location.search).get('host')!=='1'
 let pending=false
 let code=new URLSearchParams(location.hash.slice(1)).get('party')
 if(code&&/^[A-Za-z0-9_-]{8,100}$/.test(code)){key=code;history.replaceState(null,'',location.pathname)}
@@ -81,7 +82,7 @@ if(!demo) fetch('/healthz',{cache:'no-store'}).then(r=>r.json()).then(({issues})
  $('generate').hidden=true
  }
 }).catch(()=>{})
-if(demo){$('settings').textContent='主持人設定';$('generate').textContent='加框預覽 · 儲存及打印';$('generate').parentNode.lastElementChild.textContent='免費相紙版 · AI 造型需使用主持人提供嘅伺服器網址。';$('themes').previousElementSibling.textContent='聖誕 AI 造型一覽（需伺服器版）';$('extra').disabled=true}
+if(demo){$('settings').textContent='主持人設定';$('generate').textContent='加框預覽 · 儲存及打印';$('generate').parentNode.lastElementChild.textContent='相紙版 · AI 造型需使用主持人提供嘅伺服器網址。';$('themes').previousElementSibling.textContent='聖誕 AI 造型一覽（需伺服器版）';$('extra').disabled=true}
 on('invite',async()=>{try{await navigator.clipboard.writeText(location.origin+'/#party='+key);$('keyInfo').textContent='已複製，請只分享俾賓客'}catch{$('keyInfo').textContent='請用派對碼加入'}});function config(v){$('invite').hidden=!key;pending=v;$('keyInfo').textContent=key?'已設定派對碼':'尚未輸入派對碼';$('config').showModal()}
 on('settings',()=>demo?$('setup').showModal():config(false));on('forget',()=>{key='';$('config').close()});$('config').onclose=()=>$('secret').value=''
 on('apply',async()=>{
@@ -101,12 +102,12 @@ $('consent').checked=false;$('send').disabled=true;$('check').showModal()}
 on('generate',review);$('consent').onchange=()=>$('send').disabled=!$('consent').checked
 const api=location.origin,sleep=ms=>new Promise(r=>setTimeout(r,ms))
 function working(v){busy=v;lock(v);$('busy').hidden=!v;msg('')}
-async function req(path,opt={}){let ctrl=new AbortController,t=setTimeout(()=>ctrl.abort(),45000);try{let r=await fetch(api+path,{...opt,headers:{'X-Party':key},signal:ctrl.signal,credentials:'omit',cache:'no-store'});if(!r.ok)throw Error(({401:'派對碼無效，請檢查 派對設定。',402:'72agi 餘額不足。',403:'請主持人檢查後台金鑰。',429:'請求太密，請稍後再試。'})[r.status]||'72agi 回應 '+r.status);return r}finally{clearTimeout(t)}}
+async function req(path,opt={}){let ctrl=new AbortController,t=setTimeout(()=>ctrl.abort(),45000);try{let r=await fetch(api+path,{...opt,headers:{'X-Party':key},signal:ctrl.signal,credentials:'omit',cache:'no-store'});if(!r.ok)throw Error(({401:'派對碼無效，請檢查 派對設定。',402:'AI 暫時未能出相，請聯絡主持人。',403:'請主持人檢查後台金鑰。',429:'請求太密，請稍後再試。'})[r.status]||'72agi 回應 '+r.status);return r}finally{clearTimeout(t)}}
 on('send',async()=>{if(busy||!$('consent').checked)return;$('check').close();working(true);job='';$('busy').textContent='正在送出相片…'
 try{let form=new FormData;for(let [k,v] of Object.entries({model:'nano-banana-3',size:'3:4',resolution:'2K',prompt:$('prompt').textContent}))form.append(k,v)
 form.append('refs',await (await fetch(source)).blob(),'photo.jpg')
 let d=await (await req('/api/generate',{method:'POST',body:form})).json()
-if(!d.id)throw Error('未收到任務編號。');job=d.id;await poll()}catch(e){working(false);msg(e.name==='Error'?e.message:'連線中斷，請先查看 72agi 任務紀錄，避免重複收費。')}})
+if(!d.id)throw Error('未收到任務編號。');job=d.id;await poll()}catch(e){working(false);msg(e.name==='Error'?e.message:'連線中斷，請先查看 72agi 任務紀錄，避免重複提交。')}})
 async function poll(){working(true);let box=$('busy');box.textContent='沖曬中，請保留此頁…'
 try{for(let i=1;i<=90;i++){await sleep(4000);let d=await (await req('/api/task/'+encodeURIComponent(job))).json()
 if(d.status==='failed'){job='';throw Error('生成失敗，請檢查相片同提示詞。')}
@@ -116,5 +117,5 @@ box.textContent='正在下載相片…'
 let blob=await (await req(url.pathname+url.search)).blob(),u=URL.createObjectURL(blob)
 try{ai=display=await load(u)}finally{URL.revokeObjectURL(u)}
 job='';draw();working(false);msg('沖曬完成！記得儲存。');$('preview').scrollIntoView({block:'center'});return}
-throw Error('仍在處理。')}catch(e){working(false);msg(e.name==='Error'?e.message:'未能讀取結果。');if(job){box.hidden=false;box.textContent='';let b=document.createElement('button');b.textContent='繼續查詢（唔會再提交）';b.onclick=poll;box.append(b)}}}
+throw Error('仍在處理。')}catch(e){working(false);msg(e.name==='Error'?e.message:'未能讀取結果。');if(job){box.hidden=false;box.textContent='';let b=document.createElement('button');b.textContent='繼續查詢';b.onclick=poll;box.append(b)}}}
 </script></html>
