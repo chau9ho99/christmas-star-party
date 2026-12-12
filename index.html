@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-HK"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>星星返屋企 • Grand Montara</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff8e6;background:radial-gradient(ellipse at 23% 70%,#12646b,transparent 60%),linear-gradient(#071933,#123955);font: bold clamp(16px,1.65vw,30px)/1.55 system-ui,"Noto Sans CJK HK",sans-serif;min-height:100svh;display:flex;flex-direction:column}header,footer,main{display:flex;align-items:center;justify-content:space-between;padding:2vw 5vw;position:relative}header,footer{font-size:clamp(12px,1.1vw,22px);letter-spacing:1px}main{flex:1;text-align:center;padding-top:0;padding-bottom:0}svg{width:49%;overflow:visible}section{width:50%}button{cursor:pointer;color:inherit;font:inherit;border:1px solid #ffffff50;border-radius:2em;background:#112c46bb;padding:.55em 1em;margin:.25em}button:hover{filter:brightness(1.2);transform:translateY(-2px)}.go{background:#c93440;box-shadow:0 5px #821c35;border:2px solid #ff9182;padding:.62em 1.7em;font-size:1.12em}h1{font-size:clamp(36px,4.7vw,100px);line-height:1.22;margin:.3em 0;letter-spacing:.04em}b,#stars{color:#ffda77}b{letter-spacing:.14em;font-size:.8em}p{margin:.9em auto;color:#daf5ef;max-width:23em}#stars{font-size:1.7em;letter-spacing:.2em}i{position:fixed;top:-5vh;pointer-events:none;animation:fall linear infinite;background:white;border-radius:100%;opacity:.55}@keyframes fall{to{transform:translate(2vw,110vh)}}.dance{animation:move .42s alternate infinite;transform-origin:210px 433px}@keyframes move{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}.choice{font-size:1.8em;padding:.26em .48em;border-radius:.6em}small{display:block;color:#b6dcd9;margin-top:1.3em;font-size:.73em}footer{color:#b6dcd9}dialog{max-width:min(92%,600px);background:#fff6e3;color:#10304a;border:0;border-radius:20px;font-size:19px}dialog button{color:white}dialog::backdrop{background:#061529cc}
+@media(max-width:740px) and (orientation:portrait){main{flex-direction:column;justify-content:center}svg{width:min(78vw,39vh)}section{width:100%}header,footer{padding:12px}header button{padding:.55em}h1{font-size:9vw}p{margin:.55em auto}small{margin-top:.8em}}
+</style>
+<div id=snow></div><header><span>✦ GRAND MONTARA<br>　 LOHAS PARK</span><div><button onclick="help.showModal()">玩法</button><button id=sound onclick="mute()">♫ 開</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.()">全屏</button></div></header>
+<main><svg viewBox="0 0 520 510" aria-label="戴紅帽嘅雪人同聖誕樹">
+<defs><linearGradient id=ice x2=".3" y2="1"><stop stop-color="#fffdf2"/><stop offset="1" stop-color="#b9e6ef"/></linearGradient><path id=star d="M0 -30 9 -10 32 -8 15 8 19 31 0 20 -20 31 -16 8 -32 -8 -10 -10Z" fill="#ffda62" stroke="#ffef9c" stroke-width="4" stroke-linejoin="round"/></defs>
+<circle cx="115" cy="104" r="50" fill="#fff4c7"/><path fill="#357382" d="M8 401Q111 225 267 387Q420 260 512 399V423H8Z"/>
+<ellipse cx="260" cy="420" rx="257" ry="59" fill="url(#ice)"/><ellipse cx="265" cy="431" rx="190" ry="23" fill="#97cddc"/>
+<g transform="translate(355 64)"><path stroke="#834334" stroke-width="32" d="M0 270V350"/>
+<g stroke="#d6fff0" stroke-width="12" stroke-linejoin="round"><path fill="#056057" d="M0 92L-138 300Q0 348 138 300Z"/><path fill="#09816b" d="M0 54L-110 222Q0 264 110 222Z"/><path fill="#13a280" d="M0 0L-82 146Q0 182 82 146Z"/></g><path d="M-57 110Q-6 110 37 74M-83 195Q0 195 66 160M-110 278Q0 287 85 240" fill="none" stroke="#ffcf70" stroke-width="5"/><g id=lights></g><use href="#star" id=topper /></g>
+<g id=buddy><path d="M144 342L36 258M51 268L49 237M246 340L312 275M296 292L326 288" fill="none" stroke="#633735" stroke-width="12" stroke-linecap="round"/>
+<ellipse cx="183" cy="355" rx="103" ry="90" fill="url(#ice)"/><circle cx="183" cy="225" r="91" fill="url(#ice)"/>
+<g fill="#183349"><circle cx="154" cy="224" r="9"/><circle cx="223" cy="224" r="9"/><circle cx="191" cy="351" r="10"/><circle cx="191" cy="394" r="10"/></g>
+<g fill="#ff9990"><ellipse cx="129" cy="248" rx="17" ry="10"/><ellipse cx="246" cy="248" rx="17" ry="10"/></g><path fill="#f47730" d="M185 234Q164 246 186 255L224 247Z"/><path stroke="#17354a" stroke-width="6" fill="none" stroke-linecap="round" d="M166 267Q186 285 207 267"/>
+<g transform="rotate(-10 180 167)"><path fill="#e23b43" d="M88 180Q98 34 260 98L219 116Q263 122 270 180Z"/><rect x="79" y="155" width="200" height="37" rx="18" fill="#fff9e9"/><circle cx="266" cy="96" r="27" fill="#fff9e9"/></g>
+<path d="M112 295Q183 324 255 294M139 310Q144 363 112 383" stroke="#db3040" stroke-width="32" stroke-linecap="round" fill="none"/><path d="M122 333L153 338M111 358L137 375" stroke="#ffd567" stroke-width="9"/></g>
+<g transform="translate(350 377)"><rect width="92" height="68" rx="6" fill="#c52b42"/><rect x="-5" width="102" height="20" rx="5" fill="#ff5250"/><path stroke="#ffdb70" stroke-width="14" d="M46 0V68"/><path stroke="#ffdb70" stroke-width="8" fill="none" d="M46 0Q-11 -12 16 -27Q31 -34 46 0Q64 -39 79 -25Q93 -7 46 0"/></g>
+</svg><section id=panel></section></main>
+<footer><span>聖誕家庭夜　•　9 大 5 細</span><span id=stars></span></footer>
+<dialog id=help>一齊幫雪人搵返 5 粒星！<hr>用電話或電腦播，駁大電視效果最好。主持讀出畫面提示，負責撳掣。<br><br>兩位大朋友輪流示範同揀答案。三位小朋友可以坐喺大人身邊，指一指、郁下手就算過關。全場合作，冇人出局。<br><br>每關可以玩多次，輪流做隊長。留喺原位，唔使跑。<br><button onclick="help.close()">明白</button><button onclick="help.close();level=0;show()">由頭玩</button></dialog>
+<script>
+const el=id=>document.getElementById(id),panel=el('panel'),buddy=el('buddy')
+for(let j=0;j<80;j++)el('snow').innerHTML+='<i style="left:'+Math.random()*97+'%;width:'+ (2+j%5)+'px;aspect-ratio:1;animation-duration:'+(7+j%11)+'s;animation-delay:-'+Math.random()*18+'s"></i>'
+let level=0,ctx,gain,quiet=false,timers=[],answer
+function audio(){if(!ctx){ctx=new(window.AudioContext||window.webkitAudioContext)();gain=ctx.createGain();gain.connect(ctx.destination)}ctx.resume();gain.gain.value=quiet?0:.18}
+function mute(){quiet=!quiet;audio();el('sound').textContent=quiet?'♫ 關':'♫ 開';if(!quiet)tone(880)}
+function tone(f,d=.65){if(quiet)return;audio();for(let n of [1,2.01,3]){let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.frequency.value=f*n;g.gain.setValueAtTime(.6/n/n,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(gain);o.start();o.stop(t+d)}}
+function later(fn,t){timers.push(setTimeout(fn,t))}
+function reset(){buddy.style.transform='';timers.forEach(clearTimeout);timers=[];buddy.classList.remove('dance')}
+function tune(notes,beat){notes.forEach((f,i)=>{if(f)later(()=>tone(f),i*beat)})}
+function btn(label,action,cls='go'){return '<button class="'+cls+'" onclick="'+action+'">'+label+'</button>'}
+const names=['聖誕家庭夜','Danny','Gordon 一家','Lewis 一家','Lennon 一家','你同 Fanny','全場 14 位']
+function page(title,desc,buttons='',hint=''){panel.innerHTML='<b>'+(level>0&&level<6?'0'+level+' / 05　✦　':'')+names[level]+'</b><h1>'+title+'</h1><p>'+desc+'</p>'+buttons+'<small>'+hint+'</small>'}
+function show(){reset();let score=Math.max(0,level-1);el('stars').textContent='★'.repeat(score)+'☆'.repeat(5-score);el('topper').style.opacity=score===5||!level?1:.22
+el('lights').innerHTML=[[0,66],[-37,126],[40,124],[0,170],[-64,207],[57,205],[-88,278],[-30,289],[39,285],[97,275]].map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="11" fill="'+(!level||i<score*2?['#ff6162','#ffea85'][i%2]:'#488d82')+'"/>').join('')
+switch(level){
+case 0:page('星星返屋企','聖誕樹唔夠光！<br>一齊幫雪人搵返 5 粒星啦！',btn('出發啦　▶','audio();next()'),'5 關合作遊戲　•　約 5–10 分鐘');break
+case 1:page('邊份有星星？','Danny 扮聖誕老人問大家<br>「邊份禮物有粒星呀？」',choices(['🎄','⭐','🔔'],1),'三位小朋友輪流指，大人幫手撳');break
+case 2:page('拍手小隊','兩位哥哥姐姐輪流帶隊。<br>睇住畫面，一齊跟住拍手！',btn('開始拍手','clap()'),'細細個可以拍大人隻手');break
+case 3:page('雪人木頭人','孖寶帶大家左右搖。<br>音樂一停，即刻變雪人！',btn('播音樂　♫','dance()'),'坐喺位玩都得，記住定格 3 秒');break
+case 4:answer=2+Math.floor(Math.random()*3);page('叮咗幾多聲？','小朋友每聽到一下就舉手。<br>大朋友幫手數，聽完一齊答！',btn('聽鈴聲','listen()'),'呢關會開聲');break
+case 5:page('人肉聖誕樹','你同 Fanny 舉高手砌樹頂。<br>其他人張開手指，扮閃閃星！',btn('倒數亮燈','countdown()'),'數到零，全場大嗌「聖誕快樂」');break
+case 6:buddy.classList.add('dance');page('聖誕快樂！','5 粒星全部返晒屋企！<br>14 位聖誕小幫手，一齊影張相啦！',btn('再玩一次','level=0;show()',''),'GRAND MONTARA　✦　MERRY CHRISTMAS');tune([659,659,659,0,659,659,659,0,659,784,523,587,659,0,0,0,698,698,698,698,698,659,659,659,784,784,698,587,523],230)}}
+function next(){level++;show();if(level===1)tune([523,659,784],130)}
+function choices(items,a){return items.map((v,i)=>btn(v,i===a?'win()':'retry(this)','choice')).join('')}
+function retry(button){tone(330);button.disabled=true;button.style.opacity=.3;panel.querySelector('small').textContent='差少少，再揀一次啦！'}
+function win(){reset();tune([523,659,784,1047],110);let s=el('stars');s.textContent='★'.repeat(level)+'☆'.repeat(5-level);page('搵到第'+level+'粒星！','大家俾啲掌聲！',btn('下一關　▶','next()')+btn('再玩呢關','show()',''))}
+function done(){page('做得好！','全場一齊俾個讚！',btn('攞星星　★','win()')+btn('再玩一次','show()',''))}
+function clap(){reset();[1,1,0,1,0,1,1,0,1].forEach((v,i)=>later(()=>{page(v?'👏 拍！':'🤫 停！',i<5?'第一位隊長':'第二位隊長');if(v)tone(620,.28);buddy.style.transform=v?'translateY(-12px)':'';later(()=>buddy.style.transform='',320)},i*850));later(done,7900)}
+function dance(){reset();buddy.classList.add('dance');page('左右搖！','跟住雪人跳舞啦！');let n=22+Math.floor(Math.random()*17);tune(Array.from({length:n},(_,i)=>[523,659,784,659,698,880,784,587][i%8]),265);later(()=>{buddy.classList.remove('dance');page('停！','⛄　唔好郁呀！')},n*265+100);later(done,n*265+3200)}
+function listen(){reset();if(quiet){quiet=false;audio();el('sound').textContent='♫ 開'}page('聽清楚…','🔔');tune(Array(answer).fill(988),1150);later(()=>page('幾多聲？','用手指話俾大家知！',choices([2,3,4],answer-2)+'<br>'+btn('再聽','listen()','')),answer*1150)}
+function countdown(){reset();[3,2,1].forEach((v,i)=>later(()=>{tone(440+i*110);page(v,'準備嗌「聖誕快樂」！')},i*1100));later(next,3300)}
+show()
+</script></html>
