@@ -19,6 +19,7 @@ async function start(){
  topic='swires/'+Array.from(await digest('room:'+invite),x=>x.toString(16).padStart(2,'0')).join('')+'/'
  cacheKey=topic+'data'
  await run(names)
+openAlbum(invite)
 }
 start().catch(()=>{$('notice').hidden=false;$('status').textContent='未能開啟帳簿';$('share').disabled=true})
 async function run(names){
@@ -200,7 +201,7 @@ $('routes').onclick=e=>{if(e.target.dataset.pay!=null)openForm(true,state.transf
 $('list').onclick=e=>{if(e.target.dataset.edit!=null){let x=items[e.target.dataset.edit];openForm(x.to!=null,x)}}
 $('mode').onchange=e=>{let value=e.target.value;if(confirm('改為「'+e.target.selectedOptions[0].text+'」？所有人嘅現有開支都會重計。'))sync({...mode,mode:value});else render()}
 async function copy(s){try{await navigator.clipboard.writeText(s);toast('已複製，可以貼去 WhatsApp')}catch{prompt('複製以下內容',s)}}
-$('share').onclick=()=>{if(ready)copy('Swire 聖誕夾錢簿 🎄 大家揀返自己組別，填低買咗乜同墊咗幾多。\n'+location.href);else toast('請先用完整邀請連結開啟')}
+$('share').onclick=()=>{if(ready||!$('switcher').hidden)copy(!$('memories').hidden?'Swire 聖誕派對相簿 🎄\n'+location.origin+location.pathname+'?album=1#'+invite:'Swire 聖誕夾錢簿 🎄 大家揀返自己組別，填低買咗乜同墊咗幾多。\n'+location.origin+location.pathname+'#'+invite);else toast('請先用完整邀請連結開啟')}
 $('summary').onclick=()=>copy(['Swire 聖誕夾錢簿 · '+$('mode').selectedOptions[0].text,'總開支 HK'+money(state.total),...state.net.map((x,i)=>names[i]+' 墊支 '+money(x.paid)+' ／應攤 '+money(x.share)+' ／'+balance(x.balance)),'建議過數',...state.transfers.map(x=>desc(x)+' '+money(x.cents)),location.href].join('\n'))
 $('export').onclick=()=>{const rows=[['組別','已墊支','應分攤','已轉出','已收款','應收（負數為補交）'],...state.net.map((x,i)=>[names[i],...[x.paid,x.share,x.sent,x.received,x.balance].map(v=>(v/100).toFixed(2))]),['總開支',state.total/100,$('mode').selectedOptions[0].text],[],['付款','項目','港幣','參與組別'],...items.map(x=>[names[x.payer],desc(x).replace(/^[=+@-]/,"'$&"),x.cents/100,participants(x)])];let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));a.download='Swire-Split.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
 
